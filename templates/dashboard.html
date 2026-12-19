@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حسابك</title>
+    <link rel="stylesheet" href="../static/style.css">
+</head>
+<body>
+    <div class="page">
+        <div class="topbar">
+            <div class="wellcome_Message">
+                <h2>اهلا بك, {{ s.name }}</h2>
+                <p>كود الطالب : {{ s.code }}
+                    | {{ s.grade_level }} | المجموعة : {{ s.group_name }}
+                </p>
+            </div>
+            <div class="button">
+                <button type="button" onclick="location.href='/logout'">تسجيل الخروج</button>
+            </div>
+        </div>
+        <div class="dashboard">
+            <div class="dash_header">
+                <h1>لوحة التحكم للطالب</h1>
+                <p>العام الدراسي 2026/2025</p>
+            </div>
+            <div class="attendance_card">
+                <div class="attend_title">
+                    <p>الحضور و الغياب</p>
+                </div>
+                <div class="attend_numbers">
+                    <p>حضر {{ present }} حصه</p>
+                    <p> | </p>
+                    <p>غاب {{ absent }} حصه</p>
+                </div>
+            </div>
+                <div class="cards_section">
+                    <div class="course_detalis">
+                        <p>تفاصيل الماده</p>
+                        <div>
+                            <p>الدرجات الحاليه</p>
+                            <div>
+                                <p>{{ score }}/{{ max_score }}</p>
+                                <p>{{ label }}</p>
+                            </div>
+                        </div>
+                        <div>
+                            <p>المصاريف الدراسيه</p>
+                            <p>{{ 'مدفوع' if s.fees_paid else 'غير مدفوع' }}</p>
+                        </div>
+                        <div>
+                            <p>عدد الحصص الكلي</p>
+                            <p>{{ total }} حصة</p>
+                        </div>
+                        <div>
+                            <p>عدد الحصص المتبقية</p>
+                            <p>{{ remaining }} حصة</p>
+                        </div>
+                    </div>
+                    <div class="Homeworks">
+                        <div>
+                            <p>الواجبات و الاختبارات المطلوبه</p>
+                            <form action="/dashboard" method="get">
+                                <input type="text" name="q" placeholder="ابحثي عن واجب" value="{{ q }}">
+                                <button type="submit">بحث</button>
+                            </form>
+                            <ul>
+                                {% for h in homeworks %}
+                                <li>
+                                    <p>{{ h.title }}</p>
+                                    <p>{{ h.deadline }}</p>
+                                    <form action="/homework/toggle" method="post">
+                                        <input type="hidden" name="homework_id" value="{{ h.id }}">
+                                        <button type="submit">{{ '✔ تم التسليم (تراجع)' if h.done else 'سلّمت الواجب' }}</button>
+                                    </form>
+                                </li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </div>
+            </div>
+            <div class="cards_section bookings_section">
+                <div class="Homeworks">
+                    <div>
+                        <p>حجز حصة تعويضية</p>
+                        <form action="/booking/add" method="post">
+                            <input type="date" name="lesson_date" required>
+                            <input type="text" name="topic" placeholder="الموضوع (مثال: الوحدة الثانية)" required>
+                            <button type="submit">احجز</button>
+                        </form>
+                        <ul>
+                            {% for b in bookings %}
+                            <li>
+                                <p>{{ b.lesson_date }} - {{ b.topic }}</p>
+                                <form action="/booking/delete" method="post">
+                                    <input type="hidden" name="booking_id" value="{{ b.id }}">
+                                    <button type="submit">إلغاء الحجز</button>
+                                </form>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

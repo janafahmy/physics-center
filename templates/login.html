@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول</title>
+    <link rel="stylesheet" href="../static/style.css">
+</head>
+<body>
+    <div class="total">
+        <div class="cards"> 
+            <div class="img">
+                <img src="../static/imags/physics.jpeg" alt="Student Portal Illustration">
+            </div>
+            <div class="login">
+                    <div class="logincard">
+                    <div class="Header">
+                        <h1>سنتر الإمبراطور في الفيزياء</h1>
+                        <h2>تسجيل دخول الطالب</h2>
+                        <p>أدخل بياناتك للوصول إلى لوحة التحكم الخاصة بك</p>
+                    </div>
+                    <form action="/dashboard" method="post">
+                    <div class="student_name">
+                        <label for="name">اسم الطالب بالكامل</label>
+                        <input type="text" id="name" name="اسم الطالب" placeholder="ادخل اسمك كما هو مسجل في السنتر" required>
+                    </div>
+                    <div class="student_code">
+                        <label for="student_code">كود الطالب</label>
+                        <input type="tel" id="student_code" name="كود الطالب" placeholder="ادخل كود الطالب المكون من ارقام" required>
+                    </div>
+                    <button type="submit">دخول الى حسابي</button>
+                    </form>
+                    <div class="help">
+                        <p>الدعم الفني:01284082550</p>
+                    </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</body>
+</html>
